@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+<title>ClipFlow AI</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#0b0711;
+color:white;
+font-family:Arial,sans-serif;
+min-height:100vh;
+}
+
+main{
+max-width:1000px;
+margin:auto;
+padding:30px 22px;
+}
+
+header{
+display:flex;
+align-items:center;
+gap:12px;
+font-size:25px;
+font-weight:900;
+}
+
+.logo{
+width:48px;
+height:48px;
+border:8px solid #a020ff;
+border-right-color:transparent;
+border-radius:50%;
+display:grid;
+place-items:center;
+}
+
+.play{
+width:0;
+height:0;
+border-top:9px solid transparent;
+border-bottom:9px solid transparent;
+border-left:15px solid #bcff00;
+margin-left:5px;
+}
+
+.hero{
+text-align:center;
+padding:95px 10px;
+background:radial-gradient(
+ellipse,#321052 0%,transparent 70%
+);
+}
+
+.badge{
+color:#bcff00;
+letter-spacing:4px;
+font-size:12px;
+font-weight:bold;
+}
+
+h1{
+font-size:clamp(42px,9vw,88px);
+letter-spacing:-3px;
+line-height:1.05;
+margin:25px 0;
+}
+
+span{color:#bcff00}
+
+p{
+color:#c1b9ce;
+font-size:17px;
+line-height:1.7;
+}
+
+.hero p{
+max-width:540px;
+margin:20px auto;
+}
+
+.cards{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(230px,1fr));
+gap:16px;
+}
+
+.card{
+background:#171020;
+padding:28px;
+border:1px solid #362541;
+border-radius:20px;
+}
+
+.number{
+color:#bcff00;
+font-size:14px;
+font-weight:bold;
+}
+
+h2{
+font-size:22px;
+margin-top:20px;
+}
+
+.card p{font-size:15px}
+
+footer{
+margin-top:60px;
+padding:30px 0;
+border-top:1px solid #34253e;
+text-align:center;
+}
+
+a{
+color:#c5a0ff;
+text-decoration:none;
+margin:10px;
+display:inline-block;
+}
+
+a:hover{color:#bcff00}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+<div class="logo">
+<div class="play"></div>
+</div>
+ClipFlow <span>AI</span>
+</header>
+
+<section class="hero">
+
+<div class="badge">
+AI VIDEO EDITING
+</div>
+
+<h1>
+Turn moments<br>
+into <span>short clips.</span>
+</h1>
+
+<p>
+ClipFlow AI helps turn authorized video footage
+into vertical short videos with automatic
+subtitles, translations and intelligent editing.
+</p>
+
+</section>
+
+<section class="cards">
+
+<div class="card">
+<div class="number">01 / EDIT</div>
+<h2>Smart editing</h2>
+<p>
+Find interesting moments and turn longer
+recordings into short vertical videos.
+</p>
+</div>
+
+<div class="card">
+<div class="number">02 / TRANSLATE</div>
+<h2>Dynamic subtitles</h2>
+<p>
+Generate synchronized captions and translate
+spoken content between English and Russian.
+</p>
+</div>
+
+<div class="card">
+<div class="number">03 / SHARE</div>
+<h2>Creator control</h2>
+<p>
+Review edited clips before sharing them.
+Private YouTube uploads are supported.
+TikTok draft integration is in development.
+</p>
+</div>
+
+</section>
+
+<section style="text-align:center;margin-top:60px">
+<h2>About ClipFlow AI</h2>
+<p>
+ClipFlow AI is a personal video editing project
+operated through a Telegram bot.
+Currently available for private testing.
+</p>
+</section>
+
+<footer>
+<a href="privacy.html">Privacy Policy</a>
+<a href="terms.html">Terms of Service</a>
+<p>© ClipFlow AI</p>
+</footer>
+
+</main>
+</body>
+</html>
