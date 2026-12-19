@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ClipFlow AI — TikTok</title>
+
+<style>
+body{
+background:#0b0711;
+color:white;
+font-family:Arial;
+text-align:center;
+padding:60px 20px;
+}
+h1{color:#bcff00}
+.box{
+background:#1b1028;
+padding:25px;
+border-radius:20px;
+max-width:500px;
+margin:auto;
+}
+button{
+background:#9500ff;
+color:white;
+padding:16px 25px;
+border:none;
+border-radius:14px;
+font-size:17px;
+}
+p{line-height:1.6}
+</style>
+</head>
+
+<body>
+
+<h1>ClipFlow AI</h1>
+
+<div class="box">
+<h2 id="status">Авторизация TikTok</h2>
+<p id="message">Ожидание авторизации</p>
+<button id="copy" hidden>
+Скопировать данные для Colab
+</button>
+<p id="result"></p>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const code = params.get("code");
+const state = params.get("state");
+const error = params.get("error");
+
+history.replaceState({}, "", location.pathname);
+
+if (code && state && !error) {
+  document.getElementById("status").textContent =
+    "✅ Код авторизации получен";
+
+  document.getElementById("message").textContent =
+    "Скопируй данные и вернись в Colab. Никому их не отправляй.";
+
+  const btn = document.getElementById("copy");
+  btn.hidden = false;
+
+  btn.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(
+        JSON.stringify({code, state})
+      );
+      document.getElementById("result").textContent =
+        "✅ Скопировано";
+    } catch {
+      document.getElementById("result").textContent =
+        "Разреши Safari доступ к буферу обмена.";
+    }
+  };
+} else if (error || code) {
+  document.getElementById("status").textContent =
+    "Ошибка авторизации";
+}
+</script>
+
+</body>
+</html>
